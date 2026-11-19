@@ -1,21 +1,81 @@
 <?php
 // Mendefinisikan ROOTPATH sebagai path ke direktori root proyek
-define('ROOTPATH', $_SERVER['DOCUMENT_ROOT'] . '/RPL4_Indomaret');
+define('ROOTPATH', $_SERVER['DOCUMENT_ROOT'] . '/rpl4-indomaret');
 include '../../includes/header.php';
 ?>
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<center style="margin-top: 50px;">
-    <h1 class="text-3xl pb-[10px]">Tambah Data Kasir</h1>
-    <form action="../../process/cashier_process.php" method="post">
-        <div class="input-group flex flex-col gap-4 w-[400px] bg-white shadow-md mb-2">
-            <input type="hidden" name="action" value="add"> 
-            <input type="text" name="nama_kasir" id="username" class="custom-input flex p-2 w-100 border-1 rounded-xl" placeholder="Masukkan nama Kasir..."
-                required>
-            <input type="text" name="no_telp" id="no_telp" class="custom-input flex p-2 w-100 border-1 rounded-xl"
-                placeholder="Masukkan nomor telepon Kasir..." required>
-            <input type="text" name="alamat" id="alamat" class="custom-input flex p-2 w-100 border-1 rounded-xl" placeholder="Masukkan alamat Kasir..."
-                required>
+
+<main class="max-w-4xl mx-auto mt-10 px-4 pb-16">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-5">
+        <h1 class="text-2xl font-bold text-gray-800">Tambah Data Kasir</h1>
+        <a href="list.php" class="bg-gray-900 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+            &larr; Kembali
+        </a>
+    </div>
+
+    <!-- Card Form -->
+    <div class="bg-white shadow rounded-xl overflow-hidden border border-gray-100">
+        <div class="bg-gray-900 text-white px-4 py-3 text-sm font-semibold">
+            Formulir Tambah Kasir
         </div>
-        <button type="submit" class="btn btn-primary border-1 rounded-full bg-gray-900 text-white p-2">Tambah Kasir</button>
-    </form>
-</center>
+
+        <form action="../../process/cashier_process.php" method="post" class="p-6 space-y-4 text-sm">
+            <input type="hidden" name="action" value="add">
+
+            <div>
+                <label for="username" class="block font-medium text-gray-800 mb-1.5">Nama</label>
+                <input type="text" name="nama_kasir" id="username"
+                       class="w-full px-3.5 py-2 border border-gray-200 rounded-lg text-gray-800 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                       placeholder="Masukkan nama kasir..." required>
+            </div>
+
+            <div>
+                <label for="no_telp" class="block font-medium text-gray-800 mb-1.5">Telepon</label>
+                <input type="tel" name="no_telp" id="no_telp"
+                       class="w-full px-3.5 py-2 border border-gray-200 rounded-lg text-gray-800 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                       placeholder="Masukkan nomor telepon kasir..." required>
+            </div>
+
+            <div>
+                <label for="alamat" class="block font-medium text-gray-800 mb-1.5">Alamat</label>
+                <textarea name="alamat" id="alamat" rows="3"
+                          class="w-full px-3.5 py-2 border border-gray-200 rounded-lg text-gray-800 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none"
+                          placeholder="Masukkan alamat kasir..." required></textarea>
+            </div>
+
+            <div class="pt-3 border-t border-gray-100 flex justify-end gap-2">
+                <a href="index.php"
+                   class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium">
+                    Batal
+                </a>
+                <button type="submit"
+                        class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium cursor-pointer">
+                    Simpan
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const formKasir = document.getElementById('formKasir');
+        const inputTelp = document.getElementById('no_telp');
+
+        inputTelp.addEventListener('input', function () {
+            const jumlahAngka = this.value.replace(/\D/g, '').length;
+            if (jumlahAngka > 20) {
+                alert('Masukan nomor yang benar le');
+            }
+        });
+
+        formKasir.addEventListener('submit', function (e) {
+            const jumlahAngka = inputTelp.value.replace(/\D/g, '').length;
+            if (jumlahAngka > 20) {
+                e.preventDefault();
+                alert('Masukan nomor yang benar le');
+                inputTelp.focus();
+            }
+        });
+    </script>
+
+</main>
