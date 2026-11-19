@@ -4,7 +4,7 @@ include '../config/config.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     $action = $_POST['action'];
 
-    // 1. PROSES TAMBAH DATA
+    // nambah
     if ($action === 'add') {
         $nama_kasir = trim($_POST['nama_kasir']);
         $no_telp    = trim($_POST['no_telp']);
@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
 
-    // 2. PROSES EDIT DATA
+    // edit
     } elseif ($action === 'edit') {
         $id_kasir   = (int) $_POST['id_kasir'];
         $nama_kasir = trim($_POST['nama_kasir']);
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
 
-    // 3. PROSES HAPUS DATA
+    // hapus
     } elseif ($action === 'delete') {
         $id_kasir = (int) $_POST['id_kasir'];
 
@@ -38,6 +38,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     }
 }
 
-// Arahkan kembali ke halaman daftar kasir setelah proses selesai
 header("Location: ../pages/cashier/list.php");
 exit;

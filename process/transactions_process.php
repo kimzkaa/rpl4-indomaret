@@ -13,7 +13,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $tunai             = (int) $_POST['tunai'];
         $kembalian         = (int) $_POST['kembalian'];
         
-        // Jika id_donasi kosong, simpan sebagai NULL
         $id_donasi = !empty($_POST['id_donasi']) ? (int) $_POST['id_donasi'] : null;
 
         $sql = "INSERT INTO tabel_transaksi 

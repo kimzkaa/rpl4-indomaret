@@ -8,7 +8,6 @@ $result = mysqli_query($conn, "SELECT * FROM tabel_kasir ORDER BY id_kasir ASC")
 
 <main class="max-w-4xl mx-auto mt-10 px-4 pb-16">
 
-    <!-- Header -->
     <div class="flex items-center justify-between mb-5">
         <h1 class="text-2xl font-bold text-gray-800">Daftar Kasir</h1>
         <a href="add.php" class="bg-gray-900 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
@@ -16,7 +15,6 @@ $result = mysqli_query($conn, "SELECT * FROM tabel_kasir ORDER BY id_kasir ASC")
         </a>
     </div>
 
-    <!-- Tabel -->
     <div class="bg-white shadow rounded-xl overflow-hidden border border-gray-100">
         <table class="w-full text-sm text-left">
             <thead class="bg-gray-900 text-white">

@@ -1,12 +1,10 @@
 <?php
-// Mendefinisikan ROOTPATH sebagai path ke direktori root proyek
 define('ROOTPATH', $_SERVER['DOCUMENT_ROOT'] . '/rpl4-indomaret');
 include '../../includes/header.php';
 ?>
 
 <main class="max-w-4xl mx-auto mt-10 px-4 pb-16">
 
-    <!-- Header -->
     <div class="flex items-center justify-between mb-5">
         <h1 class="text-2xl font-bold text-gray-800">Tambah Data Produk</h1>
         <a href="list.php" class="bg-gray-900 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
@@ -14,7 +12,6 @@ include '../../includes/header.php';
         </a>
     </div>
 
-    <!-- Card Form -->
     <div class="bg-white shadow rounded-xl overflow-hidden border border-gray-100">
         <div class="bg-gray-900 text-white px-4 py-3 text-sm font-semibold">
             Formulir Tambah Produk
@@ -56,5 +53,35 @@ include '../../includes/header.php';
             </div>
         </form>
     </div>
+
+    <script>
+        const formProduk = document.getElementById('formProduk');
+        const inputTelp = document.getElementById('diskon');
+
+        inputTelp.addEventListener('input', function () {
+            const jumlahAngka = this.value.replace(/\D/g, '').length;
+            if (jumlahAngka > 3) {
+                alert('Diskon maksmimal 3 digit yak');
+            }
+            else if (this.value > 100) {
+                alert('Diskon tidak boleh lebih dari 100');
+                this.value = '';
+            }
+        });
+
+        formProduk.addEventListener('submit', function (e) {
+            const jumlahAngka = inputTelp.value.replace(/\D/g, '').length;
+            if (jumlahAngka > 3) {
+                e.preventDefault();
+                alert('Diskon maksmimal 3 digit yak');
+                inputTelp.focus();
+            }
+            else if (inputTelp.value > 100) {
+                e.preventDefault();
+                alert('Diskon tidak boleh lebih dari 100');
+                inputTelp.focus();
+            }
+        });
+    </script>
 
 </main>

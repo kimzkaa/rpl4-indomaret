@@ -4,7 +4,7 @@ include '../config/config.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     $action = $_POST['action'];
 
-    // 1. PROSES TAMBAH DATA
+    // nambah
     if ($action === 'add') {
         $nama_produk = trim($_POST['nama_produk']);
         $harga        = (float) $_POST['harga'];
@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
 
-    // 2. PROSES EDIT DATA
+    // edit
     } elseif ($action === 'edit') {
         $id_produk   = (int) $_POST['id_produk'];
         $nama_produk = trim($_POST['nama_produk']);
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         mysqli_stmt_execute($stmt);
         mysqli_stmt_close($stmt);
 
-    // 3. PROSES HAPUS DATA
+    // hapus
     } elseif ($action === 'delete') {
         $id_produk = (int) $_POST['id_produk'];
 
@@ -38,6 +38,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     }
 }
 
-// Arahkan kembali ke halaman daftar produk setelah proses selesai
 header("Location: ../pages/products/list.php");
 exit;

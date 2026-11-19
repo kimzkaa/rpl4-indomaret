@@ -3,7 +3,6 @@ define('ROOTPATH', $_SERVER['DOCUMENT_ROOT'] . '/rpl4-indomaret');
 include '../../includes/header.php';
 include '../../config/config.php';
 
-// Cek apakah parameter id ada di URL
 if (!isset($_GET['id']) || empty($_GET['id'])) {
     header("Location: index.php");
     exit;
@@ -11,14 +10,12 @@ if (!isset($_GET['id']) || empty($_GET['id'])) {
 
 $id_kasir = (int) $_GET['id'];
 
-// Ambil data kasir berdasarkan id_kasir
 $stmt = mysqli_prepare($conn, "SELECT * FROM tabel_kasir WHERE id_kasir = ?");
 mysqli_stmt_bind_param($stmt, "i", $id_kasir);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 $kasir = mysqli_fetch_assoc($result);
 
-// Jika data tidak ditemukan, kembalikan ke index.php
 if (!$kasir) {
     header("Location: index.php");
     exit;
@@ -27,7 +24,6 @@ if (!$kasir) {
 
 <main class="max-w-4xl mx-auto mt-10 px-4 pb-16">
 
-    <!-- Header -->
     <div class="flex items-center justify-between mb-5">
         <h1 class="text-2xl font-bold text-gray-800">Edit Data Kasir</h1>
         <a href="list.php" class="bg-gray-900 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
@@ -35,7 +31,6 @@ if (!$kasir) {
         </a>
     </div>
 
-    <!-- Card Form -->
     <div class="bg-white shadow rounded-xl overflow-hidden border border-gray-100">
         <div class="bg-gray-900 text-white px-4 py-3 text-sm font-semibold">
             Formulir Edit Kasir
@@ -69,7 +64,7 @@ if (!$kasir) {
             </div>
 
             <div class="pt-3 border-t border-gray-100 flex items-center justify-between">
-                <!-- Tombol Hapus Opsional di Halaman Edit -->
+
                 <button type="submit" form="deleteForm"
                         onclick="return confirm('Yakin ingin menghapus data kasir ini?')"
                         class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium cursor-pointer">
@@ -89,11 +84,31 @@ if (!$kasir) {
             </div>
         </form>
 
-        <!-- Form Terpisah Khusus Hapus dari Halaman Edit -->
         <form id="deleteForm" action="../../process/cashier_process.php" method="post" class="hidden">
             <input type="hidden" name="action" value="delete">
             <input type="hidden" name="id_kasir" value="<?= $kasir['id_kasir'] ?>">
         </form>
     </div>
+
+    <script>
+        const formKasir = document.getElementById('formKasir');
+        const inputTelp = document.getElementById('no_telp');
+
+        inputTelp.addEventListener('input', function () {
+            const jumlahAngka = this.value.replace(/\D/g, '').length;
+            if (jumlahAngka > 20) {
+                alert('Masukan nomor yang benar le');
+            }
+        });
+
+        formKasir.addEventListener('submit', function (e) {
+            const jumlahAngka = inputTelp.value.replace(/\D/g, '').length;
+            if (jumlahAngka > 20) {
+                e.preventDefault();
+                alert('Masukan nomor yang benar le');
+                inputTelp.focus();
+            }
+        });
+    </script>
 
 </main>

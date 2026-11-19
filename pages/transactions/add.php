@@ -3,11 +3,9 @@ define('ROOTPATH', $_SERVER['DOCUMENT_ROOT'] . '/rpl4-indomaret');
 include '../../includes/header.php';
 include '../../config/config.php';
 
-// Generate otomatis kode_transaksi & no_order
 $auto_kode  = 'TRX-' . date('YmdHis');
 $auto_order = 'ORD-' . rand(100000, 999999);
 
-// Ambil data produk & donasi
 $produk_result = mysqli_query($conn, "SELECT * FROM tabel_produk ORDER BY nama_produk ASC");
 $produk_list = [];
 if ($produk_result) {
@@ -21,7 +19,6 @@ $donasi_result = mysqli_query($conn, "SELECT * FROM tabel_donasi");
 
 <main class="max-w-4xl mx-auto mt-10 px-4 pb-16">
 
-    <!-- Header -->
     <div class="flex items-center justify-between mb-5">
         <h1 class="text-2xl font-bold text-gray-800">Tambah Transaksi</h1>
         <a href="list.php" class="bg-gray-900 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
@@ -29,7 +26,6 @@ $donasi_result = mysqli_query($conn, "SELECT * FROM tabel_donasi");
         </a>
     </div>
 
-    <!-- Card Form -->
     <div class="bg-white shadow rounded-xl overflow-hidden border border-gray-100">
         <div class="bg-gray-900 text-white px-4 py-3 text-sm font-semibold">
             Formulir Transaksi Baru
@@ -38,7 +34,7 @@ $donasi_result = mysqli_query($conn, "SELECT * FROM tabel_donasi");
         <form action="../../process/transactions_process.php" method="post" class="p-6 space-y-5 text-sm">
             <input type="hidden" name="action" value="add">
 
-            <!-- Baris 1: Kode Transaksi, No Order, Tanggal -->
+            <!-- 1-->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                     <label for="kode_transaksi" class="block font-medium text-gray-800 mb-1.5">Kode Transaksi</label>
@@ -65,7 +61,7 @@ $donasi_result = mysqli_query($conn, "SELECT * FROM tabel_donasi");
                 </div>
             </div>
 
-            <!-- Baris 2: Daftar Item Produk -->
+            <!-- 2-->
             <div>
                 <div class="flex items-center justify-between mb-2">
                     <label class="block font-medium text-gray-800">Item Produk</label>
@@ -122,7 +118,7 @@ $donasi_result = mysqli_query($conn, "SELECT * FROM tabel_donasi");
                 </div>
             </div>
 
-            <!-- Baris 3: Pilihan Donasi (Opsional sesuai id_donasi NULL) -->
+            <!-- 3 -->
             <div>
                 <label for="id_donasi" class="block font-medium text-gray-800 mb-1.5">Donasi (Opsional)</label>
                 <select name="id_donasi" id="id_donasi" onchange="hitungTotal()"
@@ -143,7 +139,7 @@ $donasi_result = mysqli_query($conn, "SELECT * FROM tabel_donasi");
                 </select>
             </div>
 
-            <!-- Baris 4: Pembayaran (Total, QRIS, Tunai, Kembalian) -->
+            <!-- 4 -->
             <div class="bg-gray-50 rounded-lg p-4 border border-gray-200/80 space-y-4">
                 <div class="flex justify-between items-center">
                     <span class="font-medium text-gray-700">Total Pembayaran</span>
@@ -174,7 +170,6 @@ $donasi_result = mysqli_query($conn, "SELECT * FROM tabel_donasi");
                 </div>
             </div>
 
-            <!-- Tombol Aksi -->
             <div class="pt-3 border-t border-gray-100 flex justify-end gap-2">
                 <a href="list.php"
                    class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium">
@@ -218,7 +213,6 @@ $donasi_result = mysqli_query($conn, "SELECT * FROM tabel_donasi");
     function hitungTotal() {
         let grandTotal = 0;
 
-        // Hitung subtotal tiap produk
         document.querySelectorAll('.item-row').forEach(row => {
             const select = row.querySelector('.produk-select');
             const option = select.options[select.selectedIndex];
@@ -233,7 +227,6 @@ $donasi_result = mysqli_query($conn, "SELECT * FROM tabel_donasi");
             grandTotal += subtotal;
         });
 
-        // Tambahkan nominal donasi jika dipilih
         const donasiSelect = document.getElementById('id_donasi');
         const donasiOption = donasiSelect.options[donasiSelect.selectedIndex];
         const nominalDonasi = parseFloat(donasiOption.dataset.nominal || 0);

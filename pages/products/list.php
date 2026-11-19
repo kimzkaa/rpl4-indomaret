@@ -8,7 +8,6 @@ $result = mysqli_query($conn, "SELECT * FROM tabel_produk ORDER BY id_produk ASC
 
 <main class="max-w-4xl mx-auto mt-10 px-4 pb-16">
 
-    <!-- Header -->
     <div class="flex items-center justify-between mb-5">
         <h1 class="text-2xl font-bold text-gray-800">Daftar Produk</h1>
         <a href="add.php" class="bg-gray-900 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
@@ -16,7 +15,6 @@ $result = mysqli_query($conn, "SELECT * FROM tabel_produk ORDER BY id_produk ASC
         </a>
     </div>
 
-    <!-- Tabel -->
     <div class="bg-white shadow rounded-xl overflow-hidden border border-gray-100">
         <table class="w-full text-sm text-left">
             <thead class="bg-gray-900 text-white">
@@ -42,7 +40,7 @@ $result = mysqli_query($conn, "SELECT * FROM tabel_produk ORDER BY id_produk ASC
                                        class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-xs">
                                         Edit
                                     </a>
-                                    <form action="../../process/product_process.php" method="post"
+                                    <form action="../../process/products_process.php" method="post"
                                           onsubmit="return confirm('Hapus produk ini?')">
                                         <input type="hidden" name="action" value="delete">
                                         <input type="hidden" name="id_produk" value="<?= $row['id_produk'] ?>">

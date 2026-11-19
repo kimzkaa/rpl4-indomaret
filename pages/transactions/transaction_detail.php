@@ -3,7 +3,6 @@ define('ROOTPATH', $_SERVER['DOCUMENT_ROOT'] . '/rpl4-indomaret');
 include '../../includes/header.php';
 include '../../config/config.php';
 
-// Cek parameter kode transaksi dari URL
 if (!isset($_GET['kode']) || empty($_GET['kode'])) {
     header("Location: list.php");
     exit;
@@ -11,7 +10,6 @@ if (!isset($_GET['kode']) || empty($_GET['kode'])) {
 
 $kode_transaksi = trim($_GET['kode']);
 
-// Ambil data utama transaksi
 $stmt = mysqli_prepare($conn, "SELECT * FROM tabel_transaksi WHERE kode_transaksi = ?");
 mysqli_stmt_bind_param($stmt, "s", $kode_transaksi);
 mysqli_stmt_execute($stmt);
@@ -19,13 +17,11 @@ $result = mysqli_stmt_get_result($stmt);
 $trx = mysqli_fetch_assoc($result);
 mysqli_stmt_close($stmt);
 
-// Jika data transaksi tidak ditemukan, kembali ke list.php
 if (!$trx) {
     header("Location: list.php");
     exit;
 }
 
-// Ambil info donasi jika id_donasi terisi dan tabel_donasi tersedia
 $donasi_info = null;
 if (!empty($trx['id_donasi'])) {
     $check_donasi = mysqli_query($conn, "SHOW TABLES LIKE 'tabel_donasi'");
@@ -38,7 +34,6 @@ if (!empty($trx['id_donasi'])) {
     }
 }
 
-// Ambil daftar item produk jika tabel_detail_transaksi tersedia
 $items = [];
 $check_detail = mysqli_query($conn, "SHOW TABLES LIKE 'tabel_detail_transaksi'");
 if ($check_detail && mysqli_num_rows($check_detail) > 0) {
@@ -62,7 +57,6 @@ if ($check_detail && mysqli_num_rows($check_detail) > 0) {
 
 <main class="max-w-4xl mx-auto mt-10 px-4 pb-16">
 
-    <!-- Header -->
     <div class="flex items-center justify-between mb-5">
         <div>
             <h1 class="text-2xl font-bold text-gray-800">Detail Transaksi</h1>
@@ -79,10 +73,8 @@ if ($check_detail && mysqli_num_rows($check_detail) > 0) {
         </div>
     </div>
 
-    <!-- Card Detail Transaksi -->
     <div class="bg-white shadow rounded-xl overflow-hidden border border-gray-100">
         
-        <!-- Header Gelap Card -->
         <div class="bg-gray-900 text-white px-6 py-3.5 flex items-center justify-between text-sm">
             <span class="font-semibold">Informasi Struk Pembayaran</span>
             <span class="text-gray-300 text-xs">
@@ -92,7 +84,7 @@ if ($check_detail && mysqli_num_rows($check_detail) > 0) {
 
         <div class="p-6 space-y-6 text-sm">
             
-            <!-- Ringkasan Info Transaksi -->
+            <!-- info -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100">
                 <div>
                     <span class="block text-xs text-gray-400 mb-0.5">Kode Transaksi</span>
@@ -120,7 +112,7 @@ if ($check_detail && mysqli_num_rows($check_detail) > 0) {
                 </div>
             </div>
 
-            <!-- Tabel Rincian Produk (Muncul jika ada data detail produk) -->
+            <!-- detail1 -->
             <?php if (!empty($items)): ?>
                 <div>
                     <h2 class="font-semibold text-gray-800 mb-2.5">Rincian Item Belanja</h2>
@@ -167,7 +159,7 @@ if ($check_detail && mysqli_num_rows($check_detail) > 0) {
                 </div>
             <?php endif; ?>
 
-            <!-- Rincian Pembayaran & Donasi -->
+            <!-- detail -->
             <div class="border-t border-gray-100 pt-4">
                 <div class="max-w-sm ml-auto space-y-2.5">
                     
@@ -207,7 +199,7 @@ if ($check_detail && mysqli_num_rows($check_detail) > 0) {
                 </div>
             </div>
 
-            <!-- Footer Aksi -->
+            <!-- action -->
             <div class="pt-4 border-t border-gray-100 flex items-center justify-between print:hidden">
                 <form action="../../process/transactions_process.php" method="post"
                       onsubmit="return confirm('Hapus transaksi <?= htmlspecialchars($trx['kode_transaksi']) ?>?')">
