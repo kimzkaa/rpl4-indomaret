@@ -32,7 +32,7 @@ $recent_kasir = mysqli_query($conn, "SELECT * FROM tabel_kasir ORDER BY id_kasir
             <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
             <p class="text-sm text-gray-500 mt-0.5">Ringkasan operasional POS Indomaret hari ini</p>
         </div>
-        <a href="../transactions/index.php"
+        <a href="../pages/transactions/add.php"
            class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
             + Transaksi Baru
         </a>
