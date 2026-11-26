@@ -158,5 +158,7 @@ $recent_kasir = mysqli_query($conn, "SELECT * FROM tabel_kasir ORDER BY id_kasir
             </table>
         </div>
     </div>
-
 </main>
+<?php         
+    include '../includes/footer.php';
+?>
